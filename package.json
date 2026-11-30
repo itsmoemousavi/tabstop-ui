@@ -3,10 +3,12 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "packageManager": "pnpm@12.23.0",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite build && vue-tsc -p tsconfig.build.json",
-    "preview": "vite preview",
+    "type-check": "vue-tsc -b",
+    "build": "vite build && vue-tsc -p tsconfig.build.json",
+    "check": "pnpm type-check && pnpm test && pnpm build",
     "test": "vitest run",
     "test:watch": "vitest"
   },
