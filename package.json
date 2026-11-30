@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite build",
+    "build": "vue-tsc -b && vite build && vue-tsc -p tsconfig.build.json",
     "preview": "vite preview"
   },
   "devDependencies": {
@@ -28,6 +28,7 @@
   ],
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/tabstop-ui.js"
     },
     "./style.css": "./dist/tabstop-ui.css"
