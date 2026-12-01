@@ -23,6 +23,9 @@ const { variant = "primary" } = defineProps<{
   font-family: var(--t-font-family);
   font-size: inherit;
   font-weight: var(--t-font-weight-label);
+  transition:
+    transform 100ms ease,
+    box-shadow 100ms ease;
 
   &.primary {
     background: var(--t-color-primary);
@@ -46,6 +49,10 @@ const { variant = "primary" } = defineProps<{
   &:active {
     transform: translate(var(--t-shadow-offset), var(--t-shadow-offset));
     box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 </style>
