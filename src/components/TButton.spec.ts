@@ -2,9 +2,15 @@ import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 import TButton from "./TButton.vue";
 
-function mountButton() {
+function mountButton(
+  options: {
+    props?: { variant?: "primary" | "secondary" };
+    attrs?: { type?: string };
+  } = {},
+) {
   return mount(TButton, {
     slots: { default: "Button" },
+    ...options,
   });
 }
 
@@ -19,5 +25,23 @@ describe("TButton", () => {
     const wrapper = mountButton();
 
     expect(wrapper.attributes("type")).toBe("button");
+  });
+
+  it('defaults to variant="primary"', () => {
+    const wrapper = mountButton();
+    expect(wrapper.classes()).toContain("primary");
+    expect(wrapper.classes()).not.toContain("secondary");
+  });
+
+  it('passes variant props as "secondary"', () => {
+    const wrapper = mountButton({ props: { variant: "secondary" } });
+    expect(wrapper.classes()).toContain("secondary");
+    expect(wrapper.classes()).not.toContain("primary");
+  });
+
+  it('passes type="submit" to override default type', () => {
+    const wrapper = mountButton({ attrs: { type: "submit" } });
+
+    expect(wrapper.attributes("type")).toBe("submit");
   });
 });
