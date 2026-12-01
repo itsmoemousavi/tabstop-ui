@@ -1,13 +1,14 @@
 <script setup lang="ts">
 type ButtonVariant = "primary" | "secondary";
 
-const { variant = "primary" } = defineProps<{
+const { variant = "primary", disabled } = defineProps<{
   variant?: ButtonVariant;
+  disabled?: boolean;
 }>();
 </script>
 
 <template>
-  <button type="button" class="t-button" :class="variant">
+  <button type="button" :disabled class="t-button" :class="variant">
     <slot />
   </button>
 </template>
@@ -27,6 +28,8 @@ const { variant = "primary" } = defineProps<{
     transform 100ms ease,
     box-shadow 100ms ease;
 
+  cursor: pointer;
+
   &.primary {
     background: var(--t-color-primary);
   }
@@ -35,7 +38,7 @@ const { variant = "primary" } = defineProps<{
     background: var(--t-color-secondary);
   }
 
-  &:hover {
+  &:hover:not(:disabled) {
     transform: translate(-2px, -2px);
     box-shadow: calc(var(--t-shadow-offset) + 2px)
       calc(var(--t-shadow-offset) + 2px) 0 var(--t-color-ink);
@@ -46,9 +49,15 @@ const { variant = "primary" } = defineProps<{
     outline-offset: calc(var(--t-shadow-offset) + 2px);
   }
 
-  &:active {
+  &:active:not(:disabled) {
     transform: translate(var(--t-shadow-offset), var(--t-shadow-offset));
     box-shadow: none;
+  }
+
+  &:disabled {
+    background-color: var(--t-color-disabled);
+    cursor: not-allowed;
+    opacity: 0.7;
   }
 
   @media (prefers-reduced-motion: reduce) {

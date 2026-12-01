@@ -4,7 +4,7 @@ import TButton from "./TButton.vue";
 
 function mountButton(
   options: {
-    props?: { variant?: "primary" | "secondary" };
+    props?: { variant?: "primary" | "secondary"; disabled?: boolean };
     attrs?: { type?: string };
   } = {},
 ) {
@@ -43,5 +43,17 @@ describe("TButton", () => {
     const wrapper = mountButton({ attrs: { type: "submit" } });
 
     expect(wrapper.attributes("type")).toBe("submit");
+  });
+
+  it("is not disabled by default", () => {
+    const wrapper = mountButton();
+
+    expect(wrapper.attributes("disabled")).toBeUndefined();
+  });
+
+  it("sets the disabled attribute when disabled", () => {
+    const wrapper = mountButton({ props: { disabled: true } });
+
+    expect(wrapper.attributes("disabled")).toBeDefined();
   });
 });
