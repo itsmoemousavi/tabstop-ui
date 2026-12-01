@@ -18,8 +18,7 @@ const { variant = "primary" } = defineProps<{
   padding: 0.5rem 1rem;
   border: var(--t-border-width) solid var(--t-color-ink);
   border-radius: var(--t-radius);
-  box-shadow: var(--t-shadow-offset) var(--t-shadow-offset) 0
-    var(--t-color-ink);
+  box-shadow: var(--t-shadow-offset) var(--t-shadow-offset) 0 var(--t-color-ink);
   color: var(--t-color-ink);
   font-family: var(--t-font-family);
   font-size: inherit;
@@ -31,6 +30,17 @@ const { variant = "primary" } = defineProps<{
 
   &.secondary {
     background: var(--t-color-secondary);
+  }
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: calc(var(--t-shadow-offset) + 2px)
+      calc(var(--t-shadow-offset) + 2px) 0 var(--t-color-ink);
+  }
+
+  &:active {
+    transform: translate(var(--t-shadow-offset), var(--t-shadow-offset));
+    box-shadow: none;
   }
 }
 </style>
