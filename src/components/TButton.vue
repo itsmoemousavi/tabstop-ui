@@ -12,21 +12,25 @@ const { variant = "primary" } = defineProps<{
   </button>
 </template>
 
+<style src="../styles/tokens.css"></style>
 <style scoped>
 .t-button {
   padding: 0.5rem 1rem;
-  border: 1px solid transparent;
+  border: var(--t-border-width) solid var(--t-color-ink);
+  border-radius: var(--t-radius);
+  box-shadow: var(--t-shadow-offset) var(--t-shadow-offset) 0
+    var(--t-color-ink);
+  color: var(--t-color-ink);
+  font-family: var(--t-font-family);
+  font-size: inherit;
+  font-weight: var(--t-font-weight-label);
 
   &.primary {
-    background: var(--t-button-primary-bg, #1d4ed8);
-    color: var(--t-button-primary-text, #ffffff);
-    border-color: var(--t-button-primary-border, #1d4ed8);
+    background: var(--t-color-primary);
   }
 
   &.secondary {
-    background: var(--t-button-secondary-bg, transparent);
-    color: var(--t-button-secondary-text, #1d4ed8);
-    border-color: var(--t-button-secondary-border, #1d4ed8);
+    background: var(--t-color-secondary);
   }
 }
 </style>

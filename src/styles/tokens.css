@@ -1,0 +1,12 @@
+:root {
+  --t-color-ink: #111111;
+
+  --t-color-primary: #4ecdc4;
+  --t-color-secondary: #ffffff;
+
+  --t-border-width: 3px;
+  --t-radius: 4px;
+  --t-shadow-offset: 3px;
+  --t-font-family: "Space Grotesk", system-ui, sans-serif;
+  --t-font-weight-label: 700;
+}
