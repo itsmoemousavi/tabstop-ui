@@ -38,6 +38,11 @@ const { variant = "primary" } = defineProps<{
       calc(var(--t-shadow-offset) + 2px) 0 var(--t-color-ink);
   }
 
+  &:focus-visible {
+    outline: 2px dashed var(--t-color-ink);
+    outline-offset: calc(var(--t-shadow-offset) + 2px);
+  }
+
   &:active {
     transform: translate(var(--t-shadow-offset), var(--t-shadow-offset));
     box-shadow: none;
