@@ -13,6 +13,7 @@ const meta = preview.meta({
     setup: () => ({ args }),
     template: '<TButton v-bind="args">Button</TButton>',
   }),
+  tags: ["autodocs"],
 });
 
 export const Primary = meta.story({

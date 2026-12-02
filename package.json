@@ -16,6 +16,7 @@
   },
   "devDependencies": {
     "@storybook/addon-a11y": "^11.0.0",
+    "@storybook/addon-docs": "11.0.0",
     "@storybook/vue3-vite": "^11.0.0",
     "@types/node": "^26.6.6",
     "@vitejs/plugin-vue": "^6.0.11",

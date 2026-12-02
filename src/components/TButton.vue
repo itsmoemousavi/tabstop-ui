@@ -1,8 +1,6 @@
 <script setup lang="ts">
-type ButtonVariant = "primary" | "secondary";
-
 const { variant = "primary", disabled } = defineProps<{
-  variant?: ButtonVariant;
+  variant?: "primary" | "secondary";
   disabled?: boolean;
 }>();
 </script>
