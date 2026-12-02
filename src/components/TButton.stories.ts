@@ -22,6 +22,6 @@ export const Secondary = meta.story({ args: { variant: "secondary" } });
 export const OverrideTokens = meta.story({
   render: () => ({
     components: { TButton },
-    template: `<div :style="{'--t-color-primary': '#c2d23a','--t-radius':'0px'}"><TButton>Override Color</TButton></div>`,
+    template: `<div :style="{'--t-color-primary': '#c2d23a','--t-radius':'0px'}"><TButton>Override Tokens</TButton></div>`,
   }),
 });

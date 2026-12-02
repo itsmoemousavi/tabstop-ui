@@ -4,6 +4,6 @@ export default defineMain({
   "stories": [
     "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"
   ],
-  "addons": [],
+  "addons": ["@storybook/addon-a11y"],
   "framework": "@storybook/vue3-vite"
 });
