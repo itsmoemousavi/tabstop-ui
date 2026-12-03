@@ -1,16 +1,36 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("Primary story has no axe violations", async ({ page }) => {
-  await page.goto("/iframe.html?id=components-tbutton--primary&viewMode=story");
-  await page.getByRole("button").waitFor();
+const cases = [
+  { name: "Primary", story: "primary" },
+  { name: "Secondary", story: "secondary" },
+  { name: "Override Tokens", story: "override-tokens" },
+  { name: "Click Counter", story: "click-counter" },
+  {
+    name: "Disabled",
+    story: "primary",
+    isDisabled: true,
+    query: "&args=disabled:!true",
+  },
+];
 
-  const results = await new AxeBuilder({ page })
-    .include("#storybook-root")
-    .analyze();
+for (const { name, story, query = "", isDisabled } of cases) {
+  test(`${name} story has no axe violations`, async ({ page }) => {
+    await page.goto(
+      `/iframe.html?id=components-tbutton--${story}&viewMode=story${query}`,
+    );
+    const button = page.getByRole("button");
+    await button.waitFor();
 
-  expect(results.violations).toEqual([]);
-});
+    if (isDisabled) await expect(button).toBeDisabled();
+
+    const results = await new AxeBuilder({ page })
+      .include("#storybook-root")
+      .analyze();
+
+    expect(results.violations).toEqual([]);
+  });
+}
 
 test("Tab focuses the button, Enter and Space activate the button", async ({
   page,
