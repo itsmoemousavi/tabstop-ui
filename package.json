@@ -12,9 +12,12 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "@storybook/addon-a11y": "^11.0.0",
     "@storybook/addon-docs": "11.0.0",
     "@storybook/vue3-vite": "^11.0.0",

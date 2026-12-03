@@ -1,5 +1,6 @@
 import preview from "../../.storybook/preview";
 import TButton from "./TButton.vue";
+import { ref } from "vue";
 
 const meta = preview.meta({
   title: "Components/TButton",
@@ -24,5 +25,17 @@ export const OverrideTokens = meta.story({
   render: () => ({
     components: { TButton },
     template: `<div :style="{'--t-color-primary': '#c2d23a','--t-radius':'0px'}"><TButton>Override Tokens</TButton></div>`,
+  }),
+});
+
+// e2e/TButton.e2e.ts reads [data-testid="clicks"]
+export const ClickCounter = meta.story({
+  render: () => ({
+    components: { TButton },
+    setup: () => {
+      const clicks = ref(0);
+      return { clicks };
+    },
+    template: `<div><TButton @click="clicks++">Click</TButton><p data-testid="clicks">Clicks: {{clicks}}</p></div>`,
   }),
 });
