@@ -63,4 +63,16 @@ describe("TTextField", () => {
 
     expect(texts).toEqual(["This is a hint", "This is an error"]);
   });
+
+  it("emits the updated value properly", async () => {
+    const wrapper = mountTextField({
+      props: {
+        label: "Name",
+        modelValue: "",
+      },
+    });
+
+    await wrapper.get("input").setValue("Test");
+    expect(wrapper.emitted("update:modelValue")).toEqual([["Test"]]);
+  });
 });
