@@ -75,4 +75,22 @@ describe("TTextField", () => {
     await wrapper.get("input").setValue("Test");
     expect(wrapper.emitted("update:modelValue")).toEqual([["Test"]]);
   });
+
+  it("gives each field its own id", () => {
+    const Parent = {
+      components: { TTextField },
+      template: `
+      <TTextField label="Firstname" model-value=""/>
+      <TTextField label="Lastname" model-value=""/>
+      `,
+    };
+
+    const wrapper = mount(Parent);
+
+    const inputs = wrapper.findAll("input");
+    const labels = wrapper.findAll("label");
+
+    expect(inputs[0]?.element.id).toEqual(labels[0]?.attributes("for"));
+    expect(inputs[0]?.element.id).not.toEqual(inputs[1]?.element.id);
+  });
 });
