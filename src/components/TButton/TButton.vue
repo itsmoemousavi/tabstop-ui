@@ -11,7 +11,7 @@ const { variant = "primary", disabled } = defineProps<{
   </button>
 </template>
 
-<style src="../styles/tokens.css"></style>
+<style src="../../styles/tokens.css"></style>
 <style scoped>
 .t-button {
   padding: 0.5rem 1rem;
