@@ -50,7 +50,9 @@ const forwardedAttrs = computed(() => {
       :aria-invalid="error ? true : undefined"
     />
     <p v-if="hint" class="hint" :id="`${inputId}-hint-message`">{{ hint }}</p>
-    <p v-if="error" class="error" :id="`${inputId}-error-message`">{{ error }}</p>
+    <p v-if="error" class="error" :id="`${inputId}-error-message`">
+      {{ error }}
+    </p>
   </div>
 </template>
 
@@ -78,6 +80,38 @@ const forwardedAttrs = computed(() => {
   background: var(--t-color-secondary);
   color: var(--t-color-ink);
   font: inherit;
+  transition:
+    border-color 100ms ease,
+    box-shadow 100ms ease;
+
+  &:focus-visible {
+    border-color: var(--t-color-focus);
+    box-shadow: var(--t-shadow-offset) var(--t-shadow-offset) 0
+      var(--t-color-focus);
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--t-color-error);
+    box-shadow: var(--t-shadow-offset) var(--t-shadow-offset) 0
+      var(--t-color-error);
+  }
+
+  &[aria-invalid="true"]:focus-visible {
+    box-shadow: calc(var(--t-shadow-offset) + 2px)
+      calc(var(--t-shadow-offset) + 2px) 0 var(--t-color-error);
+  }
+
+  &:disabled {
+    background-color: var(--t-color-disabled);
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .hint,
