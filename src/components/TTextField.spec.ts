@@ -11,6 +11,7 @@ function mountTextField(options: {
     error?: string;
     disabled?: boolean;
   };
+  attrs?: { class?: string; placeholder?: string; autocomplete?: string };
 }) {
   return mount(TTextField, {
     ...options,
@@ -92,5 +93,20 @@ describe("TTextField", () => {
 
     expect(inputs[0]?.element.id).toEqual(labels[0]?.attributes("for"));
     expect(inputs[0]?.element.id).not.toEqual(inputs[1]?.element.id);
+  });
+
+  it("forwards attributes properly", () => {
+    const wrapper = mountTextField({
+      props: {
+        label: "Name",
+        modelValue: "",
+      },
+      attrs: { placeholder: "Enter your name", class: "example-class" },
+    });
+
+    expect(wrapper.attributes("placeholder")).toBeUndefined();
+    expect(wrapper.get("input").attributes("placeholder")).toBeDefined();
+    expect(wrapper.classes()).toContain("example-class");
+    expect(wrapper.get("input").classes()).not.toContain("example-class");
   });
 });
