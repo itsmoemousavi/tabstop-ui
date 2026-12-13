@@ -103,6 +103,11 @@ const forwardedAttrs = computed(() => {
   background: var(--t-color-primary);
 }
 
+.input:focus-visible + .label .track {
+  outline: 2px dashed var(--t-color-ink);
+  outline-offset: calc(var(--t-shadow-offset) + 2px);
+}
+
 .input:checked + .label .thumb {
   transform: translateX(
     calc(
