@@ -20,7 +20,6 @@ const forwardedAttrs = computed(() => {
 
 <template>
   <div class="t-switch" :class="attrs.class" :style="attrs.style">
-    <label class="label" :for="inputId">{{ label }}</label>
     <input
       class="input"
       v-bind="forwardedAttrs"
@@ -30,5 +29,11 @@ const forwardedAttrs = computed(() => {
       role="switch"
       :disabled
     />
+    <label class="label" :for="inputId">
+      <span class="text">{{ label }}</span>
+      <span class="track" aria-hidden="true">
+        <span class="thumb"></span>
+      </span>
+    </label>
   </div>
 </template>
