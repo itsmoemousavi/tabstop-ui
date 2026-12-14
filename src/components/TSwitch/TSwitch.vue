@@ -116,4 +116,13 @@ const forwardedAttrs = computed(() => {
     )
   );
 }
+
+.input:disabled + .label {
+  cursor: not-allowed;
+}
+
+.input:disabled + .label .track {
+  background: var(--t-color-disabled);
+  opacity: 0.7;
+}
 </style>
