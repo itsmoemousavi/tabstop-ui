@@ -85,6 +85,7 @@ const forwardedAttrs = computed(() => {
   border-radius: var(--t-radius);
   box-shadow: var(--t-shadow-offset) var(--t-shadow-offset) 0 var(--t-color-ink);
   background: var(--t-color-secondary);
+  transition: background 100ms ease;
 }
 
 .thumb {
@@ -97,6 +98,7 @@ const forwardedAttrs = computed(() => {
   border: 2px solid var(--t-color-ink);
   border-radius: 2px;
   background: var(--t-color-secondary);
+  transition: transform 100ms ease;
 }
 
 .input:checked + .label .track {
@@ -124,5 +126,12 @@ const forwardedAttrs = computed(() => {
 .input:disabled + .label .track {
   background: var(--t-color-disabled);
   opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb,
+  .track {
+    transition: none;
+  }
 }
 </style>
